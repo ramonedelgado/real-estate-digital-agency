@@ -17,7 +17,7 @@ Pega este bloque al final de cada prompt para mantener la coherencia:
 
 ## 1. Visual principal del hero — `hero-visual.webp` · 16:9
 
-> **Ya no se usa:** el hero ahora lleva `hero-fondo.webp` (ciudad nocturna) y `hero-businessman.webp`, que ya están en `assets/img/`. Se conserva el prompt por si hace falta una versión alternativa.
+> **Ya no se usa:** el hero ahora lleva `hero-fondo.webp` (ejecutivo junto al ventanal de noche), que ya está en `assets/img/`. Se conserva el prompt por si hace falta una versión alternativa.
 
 > **Nota para todas las imágenes:** la landing ahora es oscura. Genera las imágenes de sección con ambiente nocturno o de atardecer, fondos casi negros y el acento rojo luminoso, en línea con `hero-fondo.webp`.
 
@@ -29,11 +29,12 @@ Pega este bloque al final de cada prompt para mantener la coherencia:
 
 **Negative:** base + `busy background, multiple rings, dark background, people`.
 
-> Nota: los chips flotantes (“Leads inmobiliarios”, “$1,000–$2,500 USD / cliente”…) se superponen con HTML/CSS. No los generes dentro de la imagen.
 
 ---
 
 ## 2. Para quién es — miniaturas 16:10
+
+> **Ya resuelto:** las tres imágenes de esta sección ya están en `assets/img/para-quien-1.jpg`, `-2.jpg` y `-3.jpg`. Los prompts se conservan como referencia.
 
 ### 2a. `para-quien-1.webp` — Agencias de prospección digital e IA
 > A premium residential tower photographed from below against a pale sky, with fine glowing red network lines tracing between its balconies and neighboring buildings like a lead-generation map, small red data nodes, bright, airy, minimal. 16:10.
@@ -68,6 +69,8 @@ Pega este bloque al final de cada prompt para mantener la coherencia:
 ---
 
 ## 4. Método — `metodo.webp` · 4:3
+
+> **Ya resuelto:** la sección usa `metodo-fondo.webp` (ejecutiva junto al ventanal) como fondo. El prompt se conserva como referencia.
 > A small digital agency team working in a bright, modern, minimal office, seen from behind and in wide shot, large screens showing abstract marketing funnels and automation flow diagrams in soft red tones (no readable text), plants, light wood and white surfaces, window light, calm and focused. 4:3.
 
 **Variante sin personas:**

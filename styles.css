@@ -3,18 +3,6 @@
    Mobile first · Vanilla CSS
    ========================================================================== */
 
-/* ---------- Fuente de titulares: PF Grand Gothik Condensed (archivos locales) ---------- */
-@font-face {
-  font-family: "PF Grand Gothik Condensed";
-  src: url("assets/fonts/PFGrandGothik-CondensedThin.otf") format("opentype");
-  font-weight: 100; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "PF Grand Gothik Condensed";
-  src: url("assets/fonts/PFGrandGothik-CondensedBold.otf") format("opentype");
-  font-weight: 700; font-style: normal; font-display: swap;
-}
-
 /* ---------- Tokens T23 ---------- */
 :root {
   /* Neutros (versión oscura) */
@@ -30,22 +18,22 @@
 
   /* Acento único: rojo T23 */
   --red: #E01E2B;
-  --red-dark: #C8161F;      /* inicio del degradado (aclarado para fondo oscuro) */
-  --red-bright: #FF3B46;
+  --red-dark: #F8001D;      /* inicio del degradado de texto */
+  --red-bright: #FF273B;    /* final del degradado de texto */
   --red-ink: #FF4A55;       /* rojo para textos pequeños sobre negro (AA) */
   --grad-red: linear-gradient(90deg, var(--red-dark) 0%, var(--red-bright) 100%);
   --grad-btn: linear-gradient(100deg, #A3121C 0%, #E01E2B 100%);
   --glow-red: 0 10px 34px -8px rgba(224, 30, 43, .6);
 
   /* Tipografía */
-  --font-display: "PF Grand Gothik Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-display: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-wordmark: "Raleway", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --w-light: 100;           /* PF Grand Gothik Condensed Thin */
-  --w-bold: 700;            /* PF Grand Gothik Condensed Bold */
+  --w-light: 100;           /* Hanken Grotesk Thin */
+  --w-bold: 700;            /* Hanken Grotesk Bold */
   --wm-light: 300;          /* wordmark: Raleway Light */
   --wm-bold: 800;           /* wordmark: Raleway ExtraBold */
-  --display-lh: .86;        /* interlineado de titulares: rozando el renglón */
+  --display-lh: .9;         /* interlineado de titulares: rozando el renglón */
   --display-ls: 0;          /* interletraje de titulares */
   --nav-h: 68px;
 
@@ -158,12 +146,12 @@ section[id] { scroll-margin-top: 84px; }
 .display .b { font-weight: var(--w-bold); }
 .display .line { display: block; }
 
-/* Tamaños: la fuente es condensada, así que admite cuerpos más grandes */
-.display--hero { font-size: clamp(3.1rem, 12.5vw, 7.4rem); text-align: left; }
-.display--xl { font-size: clamp(3rem, 11vw, 8rem); }
-.display--lg { font-size: clamp(2.6rem, 7.6vw, 5.4rem); }
-.display--md { font-size: clamp(2.4rem, 6.4vw, 4.4rem); }
-.display--sm { font-size: clamp(2rem, 4.8vw, 3rem); }
+/* Tamaños (Hanken Grotesk es de ancho normal) */
+.display--hero { font-size: clamp(2.5rem, 10.4vw, 5.2rem); text-align: left; }
+.display--xl { font-size: clamp(2.4rem, 8vw, 6rem); }
+.display--lg { font-size: clamp(2.1rem, 5.8vw, 4.2rem); }
+.display--md { font-size: clamp(1.9rem, 4.8vw, 3.3rem); }
+.display--sm { font-size: clamp(1.6rem, 3.8vw, 2.3rem); }
 .display--left { text-align: left; }
 
 /* Línea en degradado rojo T23 */
@@ -173,7 +161,7 @@ section[id] { scroll-margin-top: 84px; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: var(--red); /* fallback */
-  padding-block: .06em; margin-block: -.06em; /* evita recortar acentos con interlineado cerrado */
+  padding-block: .06em; /* evita recortar acentos con interlineado cerrado */
 }
 
 /* ---------- Eyebrow ---------- */
@@ -285,9 +273,9 @@ section[id] { scroll-margin-top: 84px; }
 .hero__bg {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0) 70%, var(--bg) 100%),
-    linear-gradient(90deg, rgba(10,10,10,.85) 0%, rgba(10,10,10,.35) 55%, rgba(10,10,10,.1) 100%),
-    url("assets/img/hero-fondo.webp") center bottom / cover no-repeat,
+    linear-gradient(180deg, rgba(10,10,10,.6) 0%, rgba(10,10,10,0) 26%, rgba(10,10,10,0) 72%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(10,10,10,.9) 0%, rgba(10,10,10,.55) 45%, rgba(10,10,10,0) 75%),
+    url("assets/img/hero-fondo.webp") 78% center / cover no-repeat,
     var(--bg);
 }
 .hero__grid { display: grid; gap: 8px; align-items: end; }
@@ -296,27 +284,28 @@ section[id] { scroll-margin-top: 84px; }
 .hero__text .lead { margin-top: 26px; max-width: 30em; }
 .hero__cta { margin-top: 32px; display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
 
-.hero__media {
-  position: relative; margin: 0;
-  justify-self: center;
-  width: min(100%, 380px);
-}
-.hero__person {
-  width: 100%; height: auto;
-  filter: drop-shadow(0 30px 60px rgba(0,0,0,.6));
-  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+/* Columna derecha: espacio libre para que se vea la persona de la foto de fondo */
+.hero__media { position: relative; height: 420px; }
+
+/* Móvil: el texto ocupa casi todo el ancho; la foto se ve completa debajo */
+@media (max-width: 959px) {
+  .hero__bg {
+    background:
+      linear-gradient(180deg, var(--bg) 0%, var(--bg) 47%, rgba(10,10,10,.15) 64%, rgba(10,10,10,0) 85%, var(--bg) 100%),
+      url("assets/img/hero-fondo.webp") 80% bottom / auto 56% no-repeat,
+      var(--bg);
+  }
 }
 
 @media (min-width: 768px) {
   :root { --nav-h: 76px; }
   .hero { padding-top: calc(var(--nav-h) + 72px); }
+  .hero__media { height: 520px; }
 }
 @media (min-width: 960px) {
-  .hero__grid { grid-template-columns: 1.2fr .8fr; gap: 24px; min-height: min(820px, calc(100svh - 40px)); }
+  .hero__grid { grid-template-columns: 1.15fr .85fr; gap: 24px; min-height: min(820px, calc(100svh - 40px)); }
   .hero__text { align-self: center; padding-bottom: 64px; }
-  .display--hero { font-size: clamp(4rem, 6.8vw, 6.6rem); }
-  .hero__media { width: 100%; max-width: 440px; justify-self: end; align-self: end; }
+  .hero__media { height: 100%; }
 }
 
 .badge {
@@ -336,41 +325,6 @@ section[id] { scroll-margin-top: 84px; }
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
-/* Chips flotantes alrededor del businessman */
-.chip {
-  position: absolute; z-index: 2;
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(24,24,24,.78);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: var(--r-pill);
-  padding: 7px 12px;
-  font-size: .72rem; font-weight: 600; color: var(--ink-2);
-  white-space: nowrap;
-  box-shadow: 0 12px 30px -10px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06) inset;
-  animation: float 7s ease-in-out infinite;
-}
-.chip__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px rgba(224,30,43,.7); }
-.chip__k { color: var(--red-ink); font-weight: 700; }
-
-.chip--1 { top: 30%; left: -2%; }
-.chip--2 { top: 54%; right: -2%; animation-delay: -2.5s; }
-.chip--3 { display: none; }
-.chip--4 { display: none; }
-
-@media (min-width: 640px) {
-  .chip { font-size: .8125rem; padding: 9px 16px; }
-  .chip--3 { display: inline-flex; top: 12%; right: -4%; animation-delay: -4.5s; }
-  .chip--4 { display: inline-flex; top: 72%; left: -8%; animation-delay: -1.2s; }
-}
-@media (min-width: 960px) {
-  .chip { font-size: .875rem; padding: 11px 18px; }
-  .chip--1 { top: 60%; left: -12%; }
-  .chip--2 { top: 44%; right: -2%; }
-  .chip--3 { top: 12%; right: 0; }
-  .chip--4 { top: 74%; left: auto; right: 2%; }
-}
-
 /* ---------- Secciones ---------- */
 /* Tema claro por sección: añade .theme-light a una <section> para crear contraste.
    Redefine los tokens localmente, así que tarjetas, textos y bordes se adaptan solos. */
@@ -384,9 +338,7 @@ section[id] { scroll-margin-top: 84px; }
   --muted: #666666;
   --line: #E3E3E0;
   --red-ink: #D21A26;
-  --red-dark: #8F0F18;
-  --red-bright: #F0212E;
-  --grad-red: linear-gradient(90deg, var(--red-dark) 0%, var(--red-bright) 100%);
+  --grad-red: linear-gradient(90deg, #F8001D 0%, #FF273B 100%);
   --shadow-sm: 0 1px 2px rgba(17,17,17,.04), 0 6px 18px -6px rgba(17,17,17,.08);
   --shadow-md: 0 2px 4px rgba(17,17,17,.04), 0 22px 44px -14px rgba(17,17,17,.18);
   background: var(--bg);
@@ -451,9 +403,22 @@ section[id] { scroll-margin-top: 84px; }
 .num {
   display: inline-block;
   font-size: .75rem; font-weight: 700; letter-spacing: .14em;
-  color: var(--red-ink);
+  color: var(--muted);
   margin-bottom: 18px;
 }
+
+/* Iconos de línea en tarjetas (El problema) */
+.icon-tile {
+  display: inline-grid; place-items: center;
+  width: 48px; height: 48px; margin-bottom: 22px;
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  transition: color .35s var(--ease), border-color .35s var(--ease), background-color .35s var(--ease);
+}
+.icon-tile svg { width: 24px; height: 24px; }
+.card:hover .icon-tile { color: var(--red); border-color: rgba(224,30,43,.3); }
 
 /* ---------- Placeholders de imagen ---------- */
 .ph {
@@ -549,7 +514,7 @@ section[id] { scroll-margin-top: 84px; }
 }
 .stat__s {
   font-family: var(--font-display); font-weight: var(--w-light);
-  color: var(--red-ink); font-size: .42em; letter-spacing: .02em;
+  color: #C4C4C4; font-size: .42em; letter-spacing: .02em;
   margin-left: .3em; text-transform: uppercase;
 }
 .stat__l { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #9A9A9A; }
@@ -573,6 +538,28 @@ section[id] { scroll-margin-top: 84px; }
 .pillar .num { margin: 3px 0 0; }
 .pillar h3 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 4px; }
 .pillar p { color: var(--muted); }
+
+/* Método con foto de fondo (columna izquierda libre para la ejecutiva) */
+.method { position: relative; isolation: isolate; overflow: hidden; }
+.method__bg {
+  position: absolute; inset: 0 0 auto 0; z-index: -1;
+  aspect-ratio: 16 / 9;
+  background:
+    linear-gradient(180deg, rgba(244,244,242,0) 55%, var(--bg) 100%),
+    url("assets/img/metodo-fondo.webp") 30% center / cover no-repeat;
+}
+.method__spacer { aspect-ratio: 16 / 9; margin-top: calc(var(--section-y) * -1); }
+@media (min-width: 960px) {
+  .method { padding-block: calc(var(--section-y) * 1.1); }
+  .method__bg {
+    inset: 0; aspect-ratio: auto;
+    background:
+      linear-gradient(90deg, rgba(244,244,242,0) 38%, rgba(244,244,242,.72) 58%, rgba(244,244,242,.9) 100%),
+      linear-gradient(180deg, rgba(244,244,242,.35) 0%, rgba(244,244,242,0) 18%, rgba(244,244,242,0) 82%, rgba(244,244,242,.35) 100%),
+      url("assets/img/metodo-fondo.webp") 20% center / cover no-repeat;
+  }
+  .method__spacer { aspect-ratio: auto; margin-top: 0; min-height: 520px; }
+}
 
 /* ---------- Pasos ---------- */
 .step__n {
