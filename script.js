@@ -178,4 +178,55 @@
       });
     });
   }
+  /* ---------- Fondos verticales en móvil y tablet ----------
+     Las fotos verticales tienen arriba un espacio libre (cielo o techo) y la persona abajo.
+     Se calcula la altura de la foto para que todo el texto quepa en ese espacio libre
+     y la persona se vea entera debajo, en cualquier ancho de pantalla. */
+  (function () {
+    var mq = window.matchMedia('(max-width: 959px)');
+    var hero = document.querySelector('.hero');
+    var heroText = document.querySelector('.hero__text');
+    var method = document.getElementById('metodo');
+    var methodHead = document.querySelector('.method__head');
+    // Proporción de cada foto (alto / ancho), dónde empieza la persona (fracción del alto)
+    // y su centro horizontal (fracción del ancho).
+    var HERO = { ratio: 2000 / 1390, free: 0.425, center: 0.59 };
+    var METHOD = { ratio: 2000 / 1209, free: 0.42, center: 0.49 };
+
+    function bottomWithin(el, parent) {
+      // offsetTop no incluye las transformaciones de la animación de entrada
+      var y = 0, n = el;
+      while (n && n !== parent) { y += n.offsetTop; n = n.offsetParent; }
+      return y + el.offsetHeight;
+    }
+    function bgX(img, H, W) {
+      var w = H / img.ratio;
+      if (w <= W) return 50;
+      var x = (img.center * w - W / 2) / (w - W);
+      return Math.max(0, Math.min(1, x)) * 100;
+    }
+    function fit() {
+      if (!mq.matches) {
+        if (hero) { hero.style.removeProperty('--hero-media'); hero.style.removeProperty('--hero-bgx'); }
+        if (method) { method.style.removeProperty('--method-h'); method.style.removeProperty('--method-space'); }
+        return;
+      }
+      var W = document.documentElement.clientWidth;
+      if (hero && heroText) {
+        var textEnd = bottomWithin(heroText, hero) + 16;
+        var H = Math.max(textEnd / HERO.free, W * HERO.ratio);
+        hero.style.setProperty('--hero-media', Math.round(H - textEnd) + 'px');
+        hero.style.setProperty('--hero-bgx', bgX(HERO, H, W).toFixed(1) + '%');
+      }
+      if (method && methodHead) {
+        var headEnd = bottomWithin(methodHead, method) + 16;
+        var Hm = Math.max(headEnd / METHOD.free, W * METHOD.ratio);
+        method.style.setProperty('--method-h', Math.round(Hm) + 'px');
+        method.style.setProperty('--method-space', Math.round(Hm - headEnd) + 'px');
+      }
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
 })();

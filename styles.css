@@ -27,12 +27,9 @@
 
   /* Tipografía */
   --font-display: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-wordmark: "Raleway", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --w-light: 100;           /* Hanken Grotesk Thin */
   --w-bold: 700;            /* Hanken Grotesk Bold */
-  --wm-light: 300;          /* wordmark: Raleway Light */
-  --wm-bold: 800;           /* wordmark: Raleway ExtraBold */
   --display-lh: .9;         /* interlineado de titulares: rozando el renglón */
   --display-ls: 0;          /* interletraje de titulares */
   --nav-h: 68px;
@@ -115,22 +112,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 section[id] { scroll-margin-top: 84px; }
 
-/* ---------- Wordmark ---------- */
-.wordmark {
-  font-family: var(--font-wordmark);
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  line-height: 1;
-  white-space: nowrap;
-  font-size: .78rem;
-}
-.wm-light { font-weight: var(--wm-light); }
-.wm-bold  { font-weight: var(--wm-bold); }
-.wm-dot   { color: var(--red); font-weight: var(--wm-bold); }
-.wordmark--lg { font-size: clamp(1rem, 3.4vw, 1.6rem); }
-@media (min-width: 420px) { .wordmark { font-size: .86rem; } }
-
-/* ---------- Titulares (Raleway · Light/Bold · mayúsculas) ---------- */
+/* ---------- Titulares (Hanken Grotesk · Thin/Bold · mayúsculas) ---------- */
 .display {
   font-family: var(--font-display);
   text-transform: uppercase;
@@ -244,10 +226,9 @@ section[id] { scroll-margin-top: 84px; }
   height: 68px;
 }
 .brand { display: flex; flex-direction: column; gap: 5px; text-decoration: none; min-width: 0; }
-.brand__endorse {
-  font-size: .625rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--muted);
-}
+.brand__logo { display: block; height: 20px; width: auto; }
+@media (min-width: 420px) { .brand__logo { height: 22px; } }
+@media (min-width: 860px) { .brand__logo { height: 26px; } }
 .nav__links { display: none; }
 @media (min-width: 860px) {
   .nav__inner { height: 76px; }
@@ -287,20 +268,34 @@ section[id] { scroll-margin-top: 84px; }
 /* Columna derecha: espacio libre para que se vea la persona de la foto de fondo */
 .hero__media { position: relative; height: 420px; }
 
-/* Móvil: el texto ocupa casi todo el ancho; la foto se ve completa debajo */
+/* Móvil y tablet: foto vertical (hero-fondo-movil.webp) a todo el ancho y anclada abajo,
+   para que el ejecutivo se vea entero. El texto queda sobre el cielo oscuro de la parte de arriba. */
 @media (max-width: 959px) {
+  /* La foto cubre todo el hero; script.js ajusta la altura (--hero-media) para que todo el texto
+     quepa en el espacio libre de arriba y el ejecutivo quede entero debajo. */
   .hero__bg {
     background:
-      linear-gradient(180deg, var(--bg) 0%, var(--bg) 47%, rgba(10,10,10,.15) 64%, rgba(10,10,10,0) 85%, var(--bg) 100%),
-      url("assets/img/hero-fondo.webp") 80% bottom / auto 56% no-repeat,
+      linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.25) 30%, rgba(10,10,10,0) 45%, rgba(10,10,10,0) 92%, var(--bg) 100%),
+      url("assets/img/hero-fondo-movil.webp") var(--hero-bgx, 58%) bottom / cover no-repeat,
       var(--bg);
   }
+  .hero__media { height: var(--hero-media, 150vw); }
+}
+/* Teléfono: texto del hero más compacto para que quepa entero en el cielo de la foto
+   sin agrandarla tanto que el ejecutivo se corte por los lados */
+@media (max-width: 599px) {
+  .hero { padding-top: calc(var(--nav-h) + 20px); }
+  .hero .badge { margin-bottom: 16px; padding: 5px 14px 5px 10px; font-size: .75rem; }
+  .hero__text .eyebrow { margin-bottom: 14px; }
+  .display--hero { font-size: clamp(2rem, 9.2vw, 2.6rem); }
+  .hero__text .lead { margin-top: 16px; font-size: .95rem; line-height: 1.5; }
+  .hero__cta { margin-top: 20px; }
+  .hero__cta .micro { margin-top: 10px; }
 }
 
 @media (min-width: 768px) {
   :root { --nav-h: 76px; }
   .hero { padding-top: calc(var(--nav-h) + 72px); }
-  .hero__media { height: 520px; }
 }
 @media (min-width: 960px) {
   .hero__grid { grid-template-columns: 1.15fr .85fr; gap: 24px; min-height: min(820px, calc(100svh - 40px)); }
@@ -319,11 +314,7 @@ section[id] { scroll-margin-top: 84px; }
   box-shadow: var(--shadow-sm);
   margin-bottom: 26px;
 }
-.badge__dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--red);
-  box-shadow: 0 0 0 4px rgba(224,30,43,.22);
-  animation: pulse-dot 2.4s ease-in-out infinite;
-}
+.badge__iso { width: 16px; height: auto; filter: drop-shadow(0 0 6px rgba(255,0,64,.45)); }
 
 /* ---------- Secciones ---------- */
 /* Tema claro por sección: añade .theme-light a una <section> para crear contraste.
@@ -410,15 +401,21 @@ section[id] { scroll-margin-top: 84px; }
 /* Iconos de línea en tarjetas (El problema) */
 .icon-tile {
   display: inline-grid; place-items: center;
-  width: 48px; height: 48px; margin-bottom: 22px;
-  border-radius: 14px;
+  /* Forma hexagonal tomada del isotipo REDA */
+  position: relative; isolation: isolate;
+  width: 52px; height: 58px; margin-bottom: 20px;
   color: var(--ink);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  transition: color .35s var(--ease), border-color .35s var(--ease), background-color .35s var(--ease);
+  background: var(--line);
+  clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+  transition: color .35s var(--ease), background .35s var(--ease);
 }
-.icon-tile svg { width: 24px; height: 24px; }
-.card:hover .icon-tile { color: var(--red); border-color: rgba(224,30,43,.3); }
+.icon-tile::before {
+  content: ""; position: absolute; inset: 1.5px; z-index: -1;
+  background: var(--bg);
+  clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+}
+.icon-tile svg { width: 22px; height: 22px; }
+.card:hover .icon-tile { color: var(--red); background: var(--grad-red); }
 
 /* ---------- Placeholders de imagen ---------- */
 .ph {
@@ -539,26 +536,34 @@ section[id] { scroll-margin-top: 84px; }
 .pillar h3 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 4px; }
 .pillar p { color: var(--muted); }
 
-/* Método con foto de fondo (columna izquierda libre para la ejecutiva) */
+/* Método con foto de fondo (columna izquierda libre para la ejecutiva).
+   Móvil y tablet: foto vertical (metodo-fondo-movil.webp). El título va sobre el techo claro de la foto,
+   la ejecutiva debajo y los tres pilares después. script.js ajusta --method-h y --method-space. */
 .method { position: relative; isolation: isolate; overflow: hidden; }
 .method__bg {
   position: absolute; inset: 0 0 auto 0; z-index: -1;
-  aspect-ratio: 16 / 9;
+  height: var(--method-h, 165vw);
   background:
-    linear-gradient(180deg, rgba(244,244,242,0) 55%, var(--bg) 100%),
-    url("assets/img/metodo-fondo.webp") 30% center / cover no-repeat;
+    linear-gradient(180deg, rgba(244,244,242,.6) 0%, rgba(244,244,242,0) 30%, rgba(244,244,242,0) 90%, var(--bg) 100%),
+    url("assets/img/metodo-fondo-movil.webp") 50% bottom / cover no-repeat;
 }
-.method__spacer { aspect-ratio: 16 / 9; margin-top: calc(var(--section-y) * -1); }
+@media (max-width: 959px) {
+  .method .split { display: flex; flex-direction: column; gap: 0; }
+  .method .split__text { display: contents; }
+  .method__head { order: 1; }
+  .method__spacer { order: 2; height: var(--method-space, 95vw); }
+  .method .pillars { order: 3; margin-top: 24px; }
+}
 @media (min-width: 960px) {
   .method { padding-block: calc(var(--section-y) * 1.1); }
   .method__bg {
-    inset: 0; aspect-ratio: auto;
+    inset: 0; height: auto;
     background:
       linear-gradient(90deg, rgba(244,244,242,0) 38%, rgba(244,244,242,.72) 58%, rgba(244,244,242,.9) 100%),
       linear-gradient(180deg, rgba(244,244,242,.35) 0%, rgba(244,244,242,0) 18%, rgba(244,244,242,0) 82%, rgba(244,244,242,.35) 100%),
       url("assets/img/metodo-fondo.webp") 20% center / cover no-repeat;
   }
-  .method__spacer { aspect-ratio: auto; margin-top: 0; min-height: 520px; }
+  .method__spacer { height: auto; min-height: 520px; }
 }
 
 /* ---------- Pasos ---------- */
@@ -653,27 +658,73 @@ section[id] { scroll-margin-top: 84px; }
 
 /* ---------- CTA final ---------- */
 .final {
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; isolation: isolate;
   padding: calc(var(--section-y) * 1.1) 0;
   text-align: center;
 }
-.final::before {
-  content: ""; position: absolute; left: 50%; top: 50%;
-  width: min(1100px, 140vw); aspect-ratio: 1.6;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(240,33,46,.24), rgba(240,33,46,0));
-  pointer-events: none; z-index: -1;
+/* Isotipo en línea de 1 px: muy grande y de pie. Su borde izquierdo cae hacia el 40 % del ancho
+   y el vértice central del cubo queda a media altura; se recorta por arriba, abajo y a la derecha. */
+.final__iso {
+  position: absolute; z-index: -1;
+  left: 40%; top: 50%;
+  width: 84%; min-width: 900px; height: auto;
+  transform: translateY(-49.7%);
+  fill: none; stroke: #C8102E;
+  pointer-events: none;
 }
-.final__inner { display: flex; flex-direction: column; align-items: center; }
-.final .display { max-width: 18ch; }
-@media (min-width: 900px) { .final .display { max-width: 22ch; } }
-.final .lead { margin-bottom: 36px; }
+/* vector-effect no se hereda: va en el path para que la línea mida 1 px real a cualquier tamaño */
+.final__iso path { stroke-width: 1px; vector-effect: non-scaling-stroke; }
+@media (min-width: 960px) { .final__iso { left: 46%; width: 86%; } }
+@media (max-width: 759px) { .final__iso { left: 22%; min-width: 0; width: 190%; } }
+
+/* Panel con el degradado del isotipo (rojo vivo a la izquierda, magenta a la derecha, sombra arriba) */
+.final__panel {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center;
+  max-width: 1040px; margin-inline: auto;
+  padding: clamp(48px, 8vw, 96px) clamp(22px, 6vw, 80px);
+  border-radius: 28px;
+  color: #fff;
+  background:
+    radial-gradient(65% 60% at 60% 0%, rgba(126, 2, 64, .85), rgba(126, 2, 64, 0)),
+    radial-gradient(55% 50% at 50% 105%, rgba(176, 0, 44, .6), rgba(176, 0, 44, 0)),
+    linear-gradient(90deg, #FF0040 0%, #E5003D 45%, #C9084A 78%, #D8175D 100%);
+  box-shadow: 0 40px 100px -30px rgba(255, 0, 64, .45), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.final .display { max-width: 18ch; color: #fff; }
+/* Escritorio: panel compacto a la izquierda, texto alineado a la izquierda; el isotipo ocupa la derecha */
+@media (min-width: 960px) {
+  .final__panel {
+    max-width: 640px; margin-inline: 0;
+    align-items: flex-start; text-align: left;
+    padding: 72px 64px;
+  }
+  .final .display { max-width: none; text-align: left; font-size: clamp(2.6rem, 4.4vw, 4rem); }
+  .final .lead { text-align: left; margin-inline: 0; }
+}
+.final__accent { color: #0A0A0A; }
+.final .lead { color: rgba(255,255,255,.88); margin-bottom: 36px; }
+.final .btn--light { color: #0A0A0A; background: #fff; box-shadow: 0 14px 34px -12px rgba(0,0,0,.45); }
+.final .btn--light:hover { box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); }
 
 /* ---------- Cierre ---------- */
-.footer { border-top: 1px solid var(--line); padding: 56px 0 48px; }
-.footer__inner { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-.footer__endorse { font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-.footer__legal { font-size: .8125rem; color: var(--muted); }
+.footer { border-top: 1px solid var(--line); padding: 64px 0 40px; }
+/* Logo a la izquierda; a la derecha, divisor rojo y "powered by at23" */
+.footer__inner {
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+}
+.footer__logo { width: min(300px, 80vw); height: auto; }
+.footer__powered { display: flex; align-items: center; padding-left: 0; }
+.footer__powered img { width: 118px; height: auto; }
+.footer__legal { margin-top: 40px; font-size: .75rem; color: #6E6E6E; text-align: center; }
+@media (min-width: 760px) {
+  .footer { padding: 72px 0 40px; }
+  .footer__inner { flex-direction: row; justify-content: space-between; }
+  .footer__logo { width: 400px; }
+  .footer__powered img { width: 140px; }
+  .footer__powered { border-left: 1px solid #C8102E; padding: 12px 0 12px 32px; margin-right: 4%; }
+  .footer__legal { text-align: left; }
+}
 
 /* ---------- Animaciones ---------- */
 .js .reveal {
@@ -692,10 +743,6 @@ section[id] { scroll-margin-top: 84px; }
 @keyframes pulse-node {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.5); opacity: .7; }
-}
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(224,30,43,.14); }
-  50% { box-shadow: 0 0 0 7px rgba(224,30,43,.06); }
 }
 @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 

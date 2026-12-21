@@ -9,9 +9,10 @@
   <meta name="color-scheme" content="dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100;700&family=Inter:wght@400;500;600;700&family=Raleway:wght@300;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/img/hero-fondo.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/brand/reda-isotipo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -42,8 +43,7 @@
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a class="brand" href="#top" aria-label="Real Estate Digital Agency, un programa de T23. Ir al inicio">
-        <span class="wordmark" aria-hidden="true"><span class="wm-light">REAL ESTATE</span> <span class="wm-bold">DIGITAL AGENCY</span><span class="wm-dot">.</span></span>
-        <span class="brand__endorse" aria-hidden="true">Un programa de T23</span>
+        <img class="brand__logo" src="assets/brand/reda-logo-nav.svg" width="1195" height="104" alt="">
       </a>
       <nav class="nav__links" aria-label="Principal">
         <a href="#beneficios">Beneficios</a>
@@ -64,7 +64,7 @@
 
       <div class="container hero__grid">
         <div class="hero__text">
-          <p class="badge reveal"><span class="badge__dot" aria-hidden="true"></span>Lista de espera — Nuevo programa</p>
+          <p class="badge reveal"><img class="badge__iso" src="assets/brand/reda-isotipo.svg" width="93" height="104" alt="">Lista de espera — Nuevo programa</p>
           <p class="eyebrow reveal">Exclusivo agencias digitales</p>
           <h1 class="display display--hero reveal" id="hero-title">
             <span class="line"><span class="l">ESPECIALIZA</span> <span class="b">TU AGENCIA</span></span>
@@ -219,9 +219,11 @@
       <div class="container split">
         <div class="method__spacer" aria-hidden="true"></div>
         <div class="split__text">
-          <p class="eyebrow reveal">El método</p>
-          <h2 class="display display--lg display--left reveal" id="me-title"><span class="l">TRES PILARES,</span> <span class="b">UN SISTEMA</span></h2>
-          <p class="lead lead--left reveal">Procesos para cerrar ventas de forma fácil.</p>
+          <div class="method__head">
+            <p class="eyebrow reveal">El método</p>
+            <h2 class="display display--lg display--left reveal" id="me-title"><span class="l">TRES PILARES,</span> <span class="b">UN SISTEMA</span></h2>
+            <p class="lead lead--left reveal">Procesos para cerrar ventas de forma fácil.</p>
+          </div>
           <ul class="pillars" role="list">
             <li class="pillar reveal"><span class="num">01</span><div><h3>Automatización de marketing</h3><p>Flujos que trabajan por ti, sin tareas manuales.</p></div></li>
             <li class="pillar reveal"><span class="num">02</span><div><h3>Inteligencia artificial</h3><p>Más entrega con menos carga operativa.</p></div></li>
@@ -323,14 +325,17 @@
     <!-- 11. CTA FINAL -->
     <section class="final" aria-labelledby="final-title">
       <!-- Fondo opcional: assets/img/cta-fondo.webp. Prompt: prompts-imagenes.md → 5 -->
-      <div class="container final__inner">
-        <h2 class="display display--xl reveal" id="final-title">
-          <span class="line"><span class="l">TU AGENCIA,</span> <span class="b">ESPECIALIZADA.</span></span>
-          <span class="line"><span class="l">EL MERCADO INMOBILIARIO,</span> <span class="b grad-text">TUYO.</span></span>
-        </h2>
-        <p class="lead reveal">Una agencia altamente rentable y simple de operar.</p>
-        <div class="reveal">
-          <a class="btn btn--primary btn--xl" href="#lista">Quiero unirme a la lista de espera <span class="arrow" aria-hidden="true">→</span></a>
+      <!-- Isotipo REDA en línea de 1 px: muy grande, de pie, recortado por arriba, abajo y a la derecha -->
+      <svg class="final__iso" viewBox="0 0 92.65 103.97" aria-hidden="true" focusable="false"><path d="M40.66 1.52L5.67 21.72C2.16 23.74 0 27.49 0.01 31.54L0.01 31.54L0.01 71.93C0 75.98 2.16 79.73 5.67 81.75L5.67 81.75L40.66 101.95C44.17 103.97 48.49 103.97 51.99 101.95L51.99 101.95L86.98 81.75C90.49 79.73 92.65 75.98 92.65 71.93L92.65 71.93L92.65 31.54C92.65 27.49 90.49 23.74 86.98 21.72L86.98 21.72L51.99 1.52C50.24 0.51 48.28 0 46.33 0L46.33 0C44.37 0 42.41 0.51 40.66 1.52M23.05 38.3C22.67 38.08 22.36 37.77 22.14 37.39L22.14 37.39C21.46 36.2 21.86 34.69 23.05 34L23.05 34L42.61 22.71C42.98 22.49 43.41 22.38 43.85 22.38L43.85 22.38C45.22 22.38 46.33 23.49 46.33 24.86L46.33 24.86L46.33 51.73ZM46.33 78.61L46.33 51.73L69.6 38.3C69.98 38.08 70.41 37.96 70.84 37.96L70.84 37.96C72.21 37.96 73.32 39.07 73.32 40.44L73.32 40.44L73.32 64.46C73.32 66.23 72.38 67.87 70.84 68.75L70.84 68.75L50.05 80.76C49.67 80.98 49.24 81.09 48.81 81.09L48.81 81.09C47.44 81.09 46.33 79.98 46.33 78.61"/></svg>
+      <div class="container">
+        <!-- Panel con el degradado del isotipo REDA -->
+        <div class="final__panel reveal">
+          <h2 class="display display--xl" id="final-title">
+            <span class="line"><span class="l">TU AGENCIA,</span> <span class="b">ESPECIALIZADA.</span></span>
+            <span class="line"><span class="l">EL MERCADO INMOBILIARIO,</span> <span class="b final__accent">TUYO.</span></span>
+          </h2>
+          <p class="lead">Una agencia altamente rentable y simple de operar.</p>
+          <a class="btn btn--light btn--xl" href="#lista">Quiero unirme a la lista de espera <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -339,12 +344,14 @@
   <!-- 12. CIERRE -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="wordmark wordmark--lg"><span class="wm-light">REAL ESTATE</span> <span class="wm-bold">DIGITAL AGENCY</span><span class="wm-dot">.</span></p>
-      <p class="footer__endorse">Un programa de T23</p>
-      <p class="footer__legal">® 2026 T23 Marketing Media</p>
+      <img class="footer__logo" src="assets/brand/reda-logo-nav.svg" width="1195" height="104" alt="Real Estate Digital Agency">
+      <div class="footer__powered">
+        <img src="assets/brand/reda-powered-by-at23.svg" width="386" height="45" alt="Powered by at23">
+      </div>
     </div>
+    <p class="container footer__legal">® 2026 T23 Marketing Media</p>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 </html>

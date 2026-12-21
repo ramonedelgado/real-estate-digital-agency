@@ -2,7 +2,7 @@
 
 Landing page de lista de espera de **Real Estate Digital Agency**, un programa de T23 para especializar agencias digitales en el mercado inmobiliario.
 
-HTML, CSS y JavaScript vanilla, sin frameworks ni dependencias. Solo Google Fonts: Hanken Grotesk (titulares), Raleway (wordmark) e Inter (texto).
+HTML, CSS y JavaScript vanilla, sin frameworks ni dependencias. Solo Google Fonts: Hanken Grotesk (titulares) e Inter (texto).
 
 ```
 index.html            estructura y contenido (12 secciones)
@@ -25,6 +25,7 @@ Para verla, abre `index.html` en el navegador. No necesita servidor.
 - `assets/img/para-quien-2.jpg`: consultor explicando un sistema de captación inmobiliaria (Agencias generalistas).
 - `assets/img/para-quien-3.jpg`: portátil con panel de analítica (Dueños de agencia).
 
+- `assets/img/hero-fondo-movil.webp` (1390×2000) y `assets/img/metodo-fondo-movil.webp` (1209×2000): versiones verticales de esos fondos, que se usan por debajo de 960 px (móvil y tablet) para que las personas se vean enteras.
 - `assets/img/metodo-fondo.webp` (2000×1125): fondo de “El método”, ejecutiva al teléfono junto al ventanal. Ella ocupa la columna izquierda, que queda vacía; en móvil la foto va arriba del texto.
 
 Las tres de “Para quién es” están reducidas a 1200×675 para que carguen rápido.
@@ -46,7 +47,9 @@ El resto de secciones todavía usa placeholders. Cada hueco de imagen es un plac
 
 Quita el `role="img"` y el `aria-label` del `div`: a partir de ahí el texto alternativo va en el `alt`.
 
-**Hero:** dos columnas. A la izquierda, el texto alineado a la izquierda; a la derecha, un espacio libre para que se vea el ejecutivo de la foto de fondo. El fondo se define en `.hero__bg` (styles.css), con degradados encima para que el texto se lea y el borde inferior se funda con la página. En móvil la foto se muestra debajo del texto. Para cambiarlo, sustituye `assets/img/hero-fondo.webp` (o edita la ruta en `.hero__bg`, que aparece dos veces: escritorio y móvil).
+**Hero:** dos columnas. A la izquierda, el texto alineado a la izquierda; a la derecha, un espacio libre para que se vea el ejecutivo de la foto de fondo. El fondo se define en `.hero__bg` (styles.css), con degradados encima para que el texto se lea y el borde inferior se funda con la página. En móvil y tablet se usa la foto vertical `hero-fondo-movil.webp`: todo el texto va sobre el espacio libre de arriba (cielo y techo) y el ejecutivo queda entero debajo. Lo mismo en “El método” con `metodo-fondo-movil.webp`: el título va sobre el techo claro, la ejecutiva debajo y los tres pilares después.
+
+Como la altura del texto cambia con el ancho de cada teléfono, `script.js` mide el texto y ajusta la altura de la foto (variables `--hero-media`, `--hero-bgx`, `--method-h` y `--method-space`). Si se cambia de foto, hay que revisar en `script.js` los valores `free` (dónde empieza la persona, como fracción del alto) y `center` (su centro horizontal). Para cambiarlo, sustituye `assets/img/hero-fondo.webp` (o edita la ruta en `.hero__bg`, que aparece dos veces: escritorio y móvil).
 
 **Fondo del CTA final (opcional):** en `.final::before` (styles.css) puedes cambiar el `radial-gradient` por `url("assets/img/cta-fondo.webp") center / cover`.
 
@@ -90,7 +93,6 @@ Todos los tokens están al inicio de `styles.css`, en `:root`:
 | `--font-display` | Fuente de titulares y cifras: Hanken Grotesk |
 | `--w-light`, `--w-bold` | Pesos de titulares: 100 (Thin) y 700 (Bold) |
 | `--display-lh`, `--display-ls` | Interlineado (0.9, rozando el renglón) e interletraje (0) de titulares |
-| `--font-wordmark`, `--wm-light`, `--wm-bold` | Wordmark en Raleway Light / ExtraBold |
 
 **Mezcla Thin/Bold en titulares:** cada titular usa `<span class="l">` (Thin) y `<span class="b">` (Bold) dentro de un `.display`. Para cambiar qué palabra va en Bold, mueve el texto entre esos spans.
 
@@ -102,7 +104,19 @@ Todos los tokens están al inicio de `styles.css`, en `:root`:
 
 **Secciones claras:** para crear contraste, “El problema” y “El método” van en fondo claro. Basta con añadir la clase `theme-light` a cualquier `<section>`: redefine los tokens de color solo dentro de ella (fondo `#F4F4F2`, tarjetas blancas, texto negro suave y degradado rojo original). Para cambiar qué secciones son claras, mueve esa clase.
 
-**Wordmark:** se mantiene en Raleway Light/ExtraBold. Es solo tipografía (`.wordmark`, con `.wm-light`, `.wm-bold` y `.wm-dot`). No hay logotipo y no se ha inventado ninguno.
+**Logotipo REDA:** los SVG están en `assets/brand/`, convertidos del PDF oficial:
+
+- `reda-logo-nav.svg`: horizontal sin “powered by”, para la navegación.
+- `reda-logo-horizontal.svg`: horizontal completo con “powered by at23”.
+- `reda-logo-vertical.svg`: vertical completo (de reserva; no se usa en la página).
+- `reda-powered-by-at23.svg`: solo “powered by at23”.
+
+**Cierre:** en una fila, el logo horizontal a la izquierda y, a la derecha, un divisor rojo de 1 px con “powered by at23”; debajo, la línea legal. En móvil se apilan centrados.
+- `reda-isotipo.svg`: solo el símbolo; es también el favicon.
+
+El degradado del isotipo en el PDF es una malla de Illustrator, que SVG no admite; en los SVG se reproduce con tres degradados superpuestos que imitan sus colores. Para piezas impresas, usar el archivo original.
+
+**Usos de la forma del isotipo:** el badge del hero lleva el isotipo en miniatura; los iconos de “El problema” van dentro de hexágonos con su misma proporción (`.icon-tile`, que se rellena con el degradado al pasar el ratón); y el CTA final va dentro de un panel con el degradado rojo del isotipo (`.final__panel`), En escritorio el panel es compacto y va a la izquierda; a la derecha, en el fondo de la sección, el isotipo muy grande y de pie en línea roja de 1 px, recortado por arriba, abajo y a la derecha (`.final__iso`). En tablet y móvil el panel ocupa todo el ancho y el isotipo asoma alrededor.
 
 ## 5. Accesibilidad y movimiento
 
@@ -115,4 +129,4 @@ Todos los tokens están al inicio de `styles.css`, en `:root`:
 
 - 1 imagen de sección por generar con IA (`beneficio-destacado`), más el fondo opcional del CTA: ver la tabla de arriba y `prompts-imagenes.md`.
 - El endpoint real del formulario (backend o CRM).
-- Favicon e imagen para compartir en redes (Open Graph): no se incluyen porque no hay logotipo oficial.
+- Imagen para compartir en redes (Open Graph): falta crearla a partir del logotipo.
